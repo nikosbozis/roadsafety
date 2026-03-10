@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+
+<meta charset="UTF-8">
+<title>Road Safety - Driver Panel</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#020617;
+color:white;
+padding:30px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+max-width:500px;
+margin:auto;
+}
+
+button{
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.accept{
+background:#22c55e;
+}
+
+.reject{
+background:#ef4444;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:8px;
+border:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🚘 Panel Οδηγού</h1>
+
+<div id="request"></div>
+
+<input id="eta" placeholder="Σε πόσα λεπτά φτάνεις">
+
+<button class="accept" onclick="acceptRide()">Αποδοχή</button>
+<button class="reject" onclick="rejectRide()">Απόρριψη</button>
+
+</div>
+
+<script>
+
+let lastRequest=null
+
+setInterval(()=>{
+
+let data=localStorage.getItem("road_request")
+
+if(data && data!=lastRequest){
+
+let r=JSON.parse(data)
+
+lastRequest=data
+
+alert("🚨 Νέο αίτημα πελάτη!")
+
+request.innerHTML=
+
+"<b>Νέο αίτημα</b><br><br>"+
+
+"Πελάτης: "+r.name+"<br>"+
+
+"Τηλέφωνο: "+r.phone+"<br>"+
+
+"Παραλαβή: "+r.pickup+"<br>"+
+
+"Σπίτι: "+r.dest
+
+}
+
+},1000)
+
+function acceptRide(){
+
+let etaVal=eta.value
+
+let response={
+status:"accepted",
+eta:etaVal
+}
+
+localStorage.setItem("road_response",JSON.stringify(response))
+
+}
+
+function rejectRide(){
+
+let response={
+status:"rejected"
+}
+
+localStorage.setItem("road_response",JSON.stringify(response))
+
+request.innerHTML="❌ Απόρριψη διαδρομής"
+
+}
+
+</script>
+
+</body>
+</html>
